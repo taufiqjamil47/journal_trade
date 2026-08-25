@@ -56,8 +56,8 @@
         @if (isset($navigation))
             <!-- Previous Button - Floating Left -->
             <div class="floating-nav prev">
-                @if ($navigation['prev'])
-                    <a href="{{ route('trades.show', $navigation['prev']) }}" class="floating-nav-btn"
+                @if ($navigation['next'])
+                    <a href="{{ route('trades.show', $navigation['next']) }}" class="floating-nav-btn"
                         title="{{ __('trades.previous_trade') }}" aria-label="Previous trade">
                         <i class="fas fa-chevron-left"></i>
                     </a>
@@ -70,8 +70,8 @@
 
             <!-- Next Button - Floating Right -->
             <div class="floating-nav next">
-                @if ($navigation['next'])
-                    <a href="{{ route('trades.show', $navigation['next']) }}" class="floating-nav-btn"
+                @if ($navigation['prev'])
+                    <a href="{{ route('trades.show', $navigation['prev']) }}" class="floating-nav-btn"
                         title="{{ __('trades.next_trade') }}" aria-label="Next trade">
                         <i class="fas fa-chevron-right"></i>
                     </a>

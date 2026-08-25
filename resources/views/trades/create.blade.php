@@ -375,58 +375,40 @@
                                 </div>
                             </div>
 
-                            <!-- Risk Level Selector -->
+                            <!-- Risk Level Selector - Modified to Slider -->
                             <div
                                 class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-600">
-                                <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 mb-4 flex items-center">
-                                    <i class="fas fa-shield-alt mr-2 text-amber-500"></i>
-                                    {{ __('trades.risk_management_level') }}
-                                </h4>
-                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                                    <!-- Conservative -->
-                                    <label class="relative cursor-pointer group">
-                                        <input type="radio" name="risk_percent" value="1" class="hidden peer"
-                                            checked>
-                                        <div
-                                            class="border-2 border-gray-300 dark:border-gray-600 rounded-lg p-4 text-center peer-checked:border-green-500 peer-checked:bg-green-50 dark:peer-checked:bg-green-900/20 group-hover:border-green-400 transition-all">
-                                            <div class="text-lg font-bold text-green-600 dark:text-green-400">1%</div>
-                                            <div class="text-xs text-green-600 dark:text-green-500 mt-1">
-                                                {{ __('trades.risk_conservative') }}</div>
-                                        </div>
-                                    </label>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200 flex items-center">
+                                        <i class="fas fa-shield-alt mr-2 text-amber-500"></i>
+                                        {{ __('trades.risk_management_level') }}
+                                    </h4>
+                                    <span class="text-sm font-bold text-amber-600 dark:text-amber-400"
+                                        id="riskPercentageDisplay">1%</span>
+                                </div>
 
-                                    <!-- Moderate -->
-                                    <label class="relative cursor-pointer group">
-                                        <input type="radio" name="risk_percent" value="2" class="hidden peer">
-                                        <div
-                                            class="border-2 border-gray-300 dark:border-gray-600 rounded-lg p-4 text-center peer-checked:border-blue-500 peer-checked:bg-blue-50 dark:peer-checked:bg-blue-900/20 group-hover:border-blue-400 transition-all">
-                                            <div class="text-lg font-bold text-blue-600 dark:text-blue-400">2%</div>
-                                            <div class="text-xs text-blue-600 dark:text-blue-500 mt-1">
-                                                {{ __('trades.risk_moderate') }}</div>
-                                        </div>
-                                    </label>
+                                <!-- Slider Container -->
+                                <div class="relative">
+                                    <input type="range" name="risk_percent" id="riskSlider" min="0"
+                                        max="100" value="1" step="0.1"
+                                        class="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer slider-thumb">
 
-                                    <!-- Aggressive -->
-                                    <label class="relative cursor-pointer group">
-                                        <input type="radio" name="risk_percent" value="3" class="hidden peer">
-                                        <div
-                                            class="border-2 border-gray-300 dark:border-gray-600 rounded-lg p-4 text-center peer-checked:border-orange-500 peer-checked:bg-orange-50 dark:peer-checked:bg-orange-900/20 group-hover:border-orange-400 transition-all">
-                                            <div class="text-lg font-bold text-orange-600 dark:text-orange-400">3%</div>
-                                            <div class="text-xs text-orange-600 dark:text-orange-500 mt-1">
-                                                {{ __('trades.risk_aggressive') }}</div>
-                                        </div>
-                                    </label>
+                                    <!-- Slider Labels -->
+                                    <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                        <span>0%</span>
+                                        <span class="text-amber-500 font-medium">●</span>
+                                        <span>50%</span>
+                                        <span class="text-red-500 font-medium">●</span>
+                                        <span>100%</span>
+                                    </div>
 
-                                    <!-- High Risk -->
-                                    <label class="relative cursor-pointer group">
-                                        <input type="radio" name="risk_percent" value="5" class="hidden peer">
-                                        <div
-                                            class="border-2 border-gray-300 dark:border-gray-600 rounded-lg p-4 text-center peer-checked:border-red-500 peer-checked:bg-red-50 dark:peer-checked:bg-red-900/20 group-hover:border-red-400 transition-all">
-                                            <div class="text-lg font-bold text-red-600 dark:text-red-400">5%</div>
-                                            <div class="text-xs text-red-600 dark:text-red-500 mt-1">
-                                                {{ __('trades.risk_high') }}</div>
-                                        </div>
-                                    </label>
+                                    <!-- Risk Level Indicator -->
+                                    <div class="flex justify-between text-xs mt-2">
+                                        <span class="text-green-500">{{ __('trades.risk_conservative') }}</span>
+                                        <span class="text-yellow-500">{{ __('trades.risk_moderate') }}</span>
+                                        <span class="text-orange-500">{{ __('trades.risk_aggressive') }}</span>
+                                        <span class="text-red-500">{{ __('trades.risk_high') }}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -538,8 +520,8 @@
         function calculatePositionSize(slPips, pipWorth) {
             pipWorth = pipWorth || 10;
             const currentEquity = parseFloat({{ $currentEquity }});
-            const selectedRisk = document.querySelector('input[name="risk_percent"]:checked');
-            const riskPercent = selectedRisk ? parseFloat(selectedRisk.value) : 2;
+            const riskSlider = document.getElementById('riskSlider');
+            const riskPercent = riskSlider ? parseFloat(riskSlider.value) : 1;
 
             if (slPips > 0 && currentEquity > 0 && pipWorth > 0) {
                 const riskUSD = currentEquity * (riskPercent / 100);
@@ -664,6 +646,50 @@
                 toggleBalanceBtn.title = "{{ __('trades.show_balance') }}";
             }
         });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const riskSlider = document.getElementById('riskSlider');
+            const riskPercentageDisplay = document.getElementById('riskPercentageDisplay');
+
+            if (riskSlider) {
+                // Update display on slider change
+                riskSlider.addEventListener('input', function() {
+                    const value = parseFloat(this.value);
+                    riskPercentageDisplay.textContent = value.toFixed(1) + '%';
+
+                    // Update color based on risk level
+                    if (value <= 2) {
+                        riskPercentageDisplay.className =
+                            'text-sm font-bold text-green-600 dark:text-green-400';
+                    } else if (value <= 5) {
+                        riskPercentageDisplay.className =
+                            'text-sm font-bold text-blue-600 dark:text-blue-400';
+                    } else if (value <= 10) {
+                        riskPercentageDisplay.className =
+                            'text-sm font-bold text-yellow-600 dark:text-yellow-400';
+                    } else if (value <= 25) {
+                        riskPercentageDisplay.className =
+                            'text-sm font-bold text-orange-600 dark:text-orange-400';
+                    } else {
+                        riskPercentageDisplay.className =
+                            'text-sm font-bold text-red-600 dark:text-red-400';
+                    }
+
+                    // Recalculate position size
+                    const slPipsText = document.getElementById('slPips').textContent;
+                    if (slPipsText !== '-') {
+                        const slPips = parseFloat(slPipsText);
+                        const symbolSelect = document.querySelector('select[name="symbol_id"]');
+                        const selOpt = symbolSelect ? symbolSelect.options[symbolSelect.selectedIndex] :
+                            null;
+                        const pipWorth = selOpt && (selOpt.dataset.pipWorth || selOpt.dataset.pip_worth) ?
+                            parseFloat(selOpt.dataset.pipWorth || selOpt.dataset.pip_worth) : 10;
+                        calculatePositionSize(slPips, pipWorth);
+                        updateCurrencyConversions();
+                    }
+                });
+            }
+        });
     </script>
 
     <script>
@@ -694,6 +720,7 @@
             }
         }
 
+        // Update updateCurrencyConversions function to use slider value
         function updateCurrencyConversions() {
             if (!exchangeRate) return;
 
@@ -710,8 +737,8 @@
                 parseFloat(selectedOption.dataset.pipWorth || selectedOption.dataset.pip_worth) : 10;
 
             const currentEquity = parseFloat({{ $currentEquity }});
-            const selectedRisk = document.querySelector('input[name="risk_percent"]:checked');
-            const riskPercent = selectedRisk ? parseFloat(selectedRisk.value) : 2;
+            const riskSlider = document.getElementById('riskSlider');
+            const riskPercent = riskSlider ? parseFloat(riskSlider.value) : 1;
 
             if (entry && stopLoss && takeProfit && pipValue > 0 && pipWorth > 0) {
                 // Calculate pips
@@ -779,6 +806,98 @@
             setInterval(fetchExchangeRate, 5 * 60 * 1000);
         });
     </script>
+
+    <style>
+        /* Custom slider styles */
+        .slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+            transition: all 0.2s;
+        }
+
+        .slider-thumb::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.6);
+        }
+
+        .slider-thumb::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+        }
+
+        .slider-thumb::-moz-range-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        /* Dynamic slider background based on risk level */
+        .slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+
+        /* Track styling */
+        .slider-thumb::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #10b981, #3b82f6, #f59e0b, #ef4444);
+            border-radius: 3px;
+        }
+
+        .slider-thumb::-moz-range-track {
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, #10b981, #3b82f6, #f59e0b, #ef4444);
+            border-radius: 3px;
+            border: none;
+        }
+
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+            margin-top: -7px;
+        }
+
+        .slider-thumb::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .slider-thumb::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            border: 3px solid #f59e0b;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+    </style>
 
     <style>
         /* Custom styles for better contrast */
