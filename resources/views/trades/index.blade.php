@@ -556,6 +556,24 @@
                 </div>
             @endif
         </div>
+        <div class="flex flex-col lg:flex-row gap-6 mb-6">
+            <!-- Widget Forex Table (Kiri) -->
+            <div
+                class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 flex-1">
+                <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-forex-table.js"></script>
+
+                <tv-forex-table currencies="EUR,USD,GBP,AUD,JPY,CAD" theme="dark" transparent
+                    style="width: auto; height: auto"></tv-forex-table>
+            </div>
+
+            <!-- Widget Advanced Chart (Kanan) -->
+            <div
+                class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-5 flex-1">
+                <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+
+                <tv-advanced-chart symbol="FOREXCOM:GBPUSD" allow-symbol-change hide-top-toolbar></tv-advanced-chart>
+            </div>
+        </div>
     </div>
 
     <!-- Translations for JavaScript -->

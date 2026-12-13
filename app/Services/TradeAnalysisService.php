@@ -205,12 +205,7 @@ class TradeAnalysisService
         }
 
         if ($trades instanceof Builder) {
-            $query = clone $trades;
-            $query->where('entry_type', $entryFilter);
-
-            if ($sessionFilter !== 'all') {
-                $query->where('session', $sessionFilter);
-            }
+            $query = (clone $trades)->reorder();
 
             $totals = $query->selectRaw(
                 "COUNT(*) as total, SUM(CASE WHEN hasil = 'win' THEN 1 ELSE 0 END) as wins, SUM(profit_loss) as profit_loss"

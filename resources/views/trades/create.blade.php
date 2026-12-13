@@ -384,13 +384,13 @@
                                         {{ __('trades.risk_management_level') }}
                                     </h4>
                                     <span class="text-sm font-bold text-amber-600 dark:text-amber-400"
-                                        id="riskPercentageDisplay">1%</span>
+                                        id="riskPercentageDisplay">2%</span>
                                 </div>
 
                                 <!-- Slider Container -->
                                 <div class="relative">
                                     <input type="range" name="risk_percent" id="riskSlider" min="0"
-                                        max="100" value="1" step="0.1"
+                                        max="100" value="2" step="0.1"
                                         class="w-full h-2 bg-gray-200 dark:bg-gray-600 rounded-lg appearance-none cursor-pointer slider-thumb">
 
                                     <!-- Slider Labels -->

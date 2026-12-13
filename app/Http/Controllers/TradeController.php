@@ -1139,6 +1139,17 @@ class TradeController extends Controller
                 return $this->extractTradingViewImage($url);
             }
 
+            // FxReplay share pages contain the chart image at the same path with a .png extension.
+            $urlParts = parse_url($url);
+            if (
+                is_array($urlParts)
+                && in_array(strtolower($urlParts['scheme'] ?? ''), ['http', 'https'], true)
+                && in_array(strtolower($urlParts['host'] ?? ''), ['fxreplay.com', 'www.fxreplay.com'], true)
+                && preg_match('#^/s/([a-zA-Z0-9_-]+)/?$#', $urlParts['path'] ?? '', $matches)
+            ) {
+                return "https://fxreplay.com/s/{$matches[1]}.png";
+            }
+
             // Check if it's a direct image URL (S3, HTTP, etc)
             if ($this->isDirectImageUrl($url)) {
                 return $url;
@@ -1200,7 +1211,7 @@ class TradeController extends Controller
         }
 
         // Check if URL is from common image hosting (S3, CloudFront, etc)
-        $imageHosts = ['amazonaws.com', 's3', 'cloudfront', 'imgix', 'fastly', 'cdn'];
+        $imageHosts = ['amazonaws.com', 's3', 'cloudfront', 'imgix', 'fastly', 'cdn', 'fxreplay.com',];
         foreach ($imageHosts as $host) {
             if (str_contains($url, $host)) {
                 return true;

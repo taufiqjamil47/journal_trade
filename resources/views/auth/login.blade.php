@@ -2,114 +2,93 @@
 @section('title', 'Login - ' . config('app.name', 'Journal Trade'))
 @section('content')
     <div class="flex min-h-screen">
-        <!-- Left Side: Trading Chart & Pairs -->
-        <div
-            class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 relative overflow-hidden">
-            <!-- Background Pattern -->
-            <div class="absolute inset-0 opacity-5">
-                <div class="absolute inset-0"
-                    style="background-image: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);">
-                </div>
+        <!-- Left Side: Astronaut Image & Trading Narrative -->
+        <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-slate-950">
+            <!-- Background Image (Astronaut) -->
+            <img src="{{ asset('images/astronaut.png') }}" alt="Astronaut Trading"
+                class="absolute inset-0 w-full h-full object-cover object-center opacity-90">
+
+            <!-- Gradient Overlay untuk Keterbacaan Teks -->
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/70 to-slate-900/30"></div>
+
+            <!-- Vignette Effect -->
+            <div class="absolute inset-0 pointer-events-none z-10"
+                style="background: radial-gradient(ellipse at center, transparent 70%, rgba(0,0,0,0.7) 100%);">
             </div>
 
-            <!-- VIGNETTE EFFECT - Shadow di tepi dalam -->
-            <div class="absolute inset-0 pointer-events-none z-20"
-                style="background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%);">
-            </div>
+            <!-- Content Area -->
+            <div class="relative z-20 w-full flex flex-col justify-between p-8 lg:p-12">
+                <!-- Main Narrative (Tengah) -->
+                <div class="flex-1 flex flex-col justify-center max-w-lg">
+                    <!-- Header Narasi -->
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-white leading-tight mb-6 drop-shadow-lg">
+                        Ubah data masa lalu menjadi <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">mesin profit
+                            masa depan.</span>
+                    </h2>
 
-            <!-- Trading Chart Area -->
-            <div class="relative z-10 w-full flex flex-col justify-between p-8">
-                <!-- Header -->
-                <div class="flex items-center space-x-3">
-                    <div
-                        class="h-10 w-10 bg-blue-500/20 rounded-xl flex items-center justify-center backdrop-blur-sm border border-blue-400/30">
-                        <svg class="h-6 w-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                        </svg>
-                    </div>
-                    <span class="text-white/70 text-sm font-mono tracking-wider">LIVE MARKET</span>
-                    <span class="ml-auto flex items-center space-x-2">
-                        <span class="relative flex h-2 w-2">
-                            <span
-                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                        </span>
-                        <span class="text-green-400 text-xs font-mono">● LIVE</span>
-                    </span>
-                </div>
+                    <!-- Content Narasi -->
+                    <p class="text-slate-300 text-base lg:text-lg leading-relaxed mb-8 drop-shadow-md">
+                        Trader amatir mengandalkan keberuntungan. Trader elit mengandalkan data yang teruji.
+                        Masuk ke arena, uji ribuan skenario pasar dalam hitungan detik, dan bangun rasa percaya diri
+                        yang tidak bisa digoyahkan oleh badai market apa pun.
+                    </p>
 
-                <!-- Chart Placeholder dengan Candlestick -->
-                <div class="flex-1 flex items-center justify-center px-4">
-                    <div class="w-full max-w-2xl">
-                        <!-- Simulasi Candlestick Chart dengan Canvas -->
-                        <div class="relative h-64 w-full">
-                            <canvas id="candlestickChart" class="w-full h-full rounded-lg"></canvas>
-
-                            <!-- Label Pair -->
-                            <div
-                                class="absolute top-0 left-0 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-lg border border-white/10">
-                                <span class="text-green-400 font-mono text-sm font-bold" id="pairPrice">XAUUSD</span>
-                                <span class="text-white/60 text-xs ml-2" id="pairChange">+0.85%</span>
+                    <!-- Forex Pairs Ticker (Mini) -->
+                    {{-- <div class="grid grid-cols-2 gap-3">
+                        <div
+                            class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 hover:bg-white/10 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white/90 text-sm font-mono font-bold">GBPUSD</span>
+                                <span class="text-green-400 text-sm font-mono">1.2645</span>
+                            </div>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-white/40 text-[10px]">+0.23%</span>
+                                <span class="text-green-400 text-[10px]">▲</span>
                             </div>
                         </div>
-
-                        <!-- Pairs Ticker -->
-                        <div class="mt-4 grid grid-cols-4 gap-2">
-                            <div class="bg-white/5 backdrop-blur-sm rounded-lg p-2 border border-white/10 hover:bg-white/10 transition-colors cursor-pointer"
-                                data-pair="GBPUSD">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-white/80 text-xs font-mono font-bold">GBPUSD</span>
-                                    <span class="text-green-400 text-xs font-mono" id="price-gbpusd">1.2645</span>
-                                </div>
-                                <div class="flex items-center justify-between mt-1">
-                                    <span class="text-white/40 text-[10px]" id="change-gbpusd">+0.23%</span>
-                                    <span class="text-green-400 text-[10px]" id="arrow-gbpusd">▲</span>
-                                </div>
+                        <div
+                            class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 hover:bg-white/10 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white/90 text-sm font-mono font-bold">XAUUSD</span>
+                                <span class="text-green-400 text-sm font-mono">2,035.80</span>
                             </div>
-                            <div class="bg-white/5 backdrop-blur-sm rounded-lg p-2 border border-white/10 hover:bg-white/10 transition-colors cursor-pointer"
-                                data-pair="XAUUSD">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-white/80 text-xs font-mono font-bold">XAUUSD</span>
-                                    <span class="text-green-400 text-xs font-mono" id="price-xauusd">2,035.80</span>
-                                </div>
-                                <div class="flex items-center justify-between mt-1">
-                                    <span class="text-white/40 text-[10px]" id="change-xauusd">+0.85%</span>
-                                    <span class="text-green-400 text-[10px]" id="arrow-xauusd">▲</span>
-                                </div>
-                            </div>
-                            <div class="bg-white/5 backdrop-blur-sm rounded-lg p-2 border border-white/10 hover:bg-white/10 transition-colors cursor-pointer"
-                                data-pair="EURUSD">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-white/80 text-xs font-mono font-bold">EURUSD</span>
-                                    <span class="text-red-400 text-xs font-mono" id="price-eurusd">1.0852</span>
-                                </div>
-                                <div class="flex items-center justify-between mt-1">
-                                    <span class="text-white/40 text-[10px]" id="change-eurusd">-0.12%</span>
-                                    <span class="text-red-400 text-[10px]" id="arrow-eurusd">▼</span>
-                                </div>
-                            </div>
-                            <div class="bg-white/5 backdrop-blur-sm rounded-lg p-2 border border-white/10 hover:bg-white/10 transition-colors cursor-pointer"
-                                data-pair="BTCUSD">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-white/80 text-xs font-mono font-bold">BTCUSD</span>
-                                    <span class="text-green-400 text-xs font-mono" id="price-btcusd">43,245</span>
-                                </div>
-                                <div class="flex items-center justify-between mt-1">
-                                    <span class="text-white/40 text-[10px]" id="change-btcusd">+2.34%</span>
-                                    <span class="text-green-400 text-[10px]" id="arrow-btcusd">▲</span>
-                                </div>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-white/40 text-[10px]">+0.85%</span>
+                                <span class="text-green-400 text-[10px]">▲</span>
                             </div>
                         </div>
-                    </div>
+                        <div
+                            class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 hover:bg-white/10 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white/90 text-sm font-mono font-bold">EURUSD</span>
+                                <span class="text-red-400 text-sm font-mono">1.0852</span>
+                            </div>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-white/40 text-[10px]">-0.12%</span>
+                                <span class="text-red-400 text-[10px]">▼</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 hover:bg-white/10 transition-all duration-300">
+                            <div class="flex items-center justify-between">
+                                <span class="text-white/90 text-sm font-mono font-bold">BTCUSD</span>
+                                <span class="text-green-400 text-sm font-mono">43,245</span>
+                            </div>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-white/40 text-[10px]">+2.34%</span>
+                                <span class="text-green-400 text-[10px]">▲</span>
+                            </div>
+                        </div>
+                    </div> --}}
                 </div>
 
                 <!-- Bottom Info -->
                 <div class="flex items-center justify-between text-white/40 text-xs font-mono mt-4">
-                    <span id="lastUpdate">Last update: {{ now()->format('H:i:s') }}</span>
+                    <span>© {{ date('Y') }} {{ config('app.name', 'Journal Trade') }}</span>
                     <span class="flex items-center space-x-4">
-                        <span id="tradeCount">● {{ number_format(rand(100, 500)) }}</span>
-                        <span id="tradeVolume">Volume: {{ number_format(rand(1000, 9999)) }}</span>
+                        <span>● Data Driven</span>
+                        <span>Volume: 1,234</span>
                     </span>
                 </div>
             </div>
@@ -288,536 +267,6 @@
                     `;
                 }
             });
-
-            // ============================================
-            // CANDLESTICK CHART WITH OHLC ANIMATION
-            // ============================================
-            (function() {
-                const canvas = document.getElementById('candlestickChart');
-                if (!canvas) return;
-
-                const ctx = canvas.getContext('2d');
-
-                // Canvas sizing
-                function resizeCanvas() {
-                    const rect = canvas.parentElement.getBoundingClientRect();
-                    canvas.width = rect.width * window.devicePixelRatio;
-                    canvas.height = rect.height * window.devicePixelRatio;
-                    canvas.style.width = rect.width + 'px';
-                    canvas.style.height = rect.height + 'px';
-                    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-                }
-                resizeCanvas();
-
-                // Chart configuration
-                const config = {
-                    width: canvas.parentElement.clientWidth || 600,
-                    height: canvas.parentElement.clientHeight || 256,
-                    padding: {
-                        top: 20,
-                        bottom: 20,
-                        left: 10,
-                        right: 10
-                    },
-                    candles: 60,
-                    candleWidth: 0,
-                    gap: 2,
-                    animationSpeed: 30, // Frames per second
-                };
-
-                // Data generation
-                let priceData = [];
-                let currentPrice = 2035.80;
-
-                // Animation state
-                let isAnimating = false;
-                let animationQueue = [];
-                let currentAnimation = null;
-
-                function generateInitialData() {
-                    priceData = [];
-                    let price = currentPrice;
-                    for (let i = 0; i < config.candles; i++) {
-                        const change = (Math.random() - 0.5) * 4;
-                        const open = price;
-                        const close = price + change;
-                        const high = Math.max(open, close) + Math.random() * 2;
-                        const low = Math.min(open, close) - Math.random() * 2;
-                        priceData.push({
-                            open,
-                            high,
-                            low,
-                            close,
-                            // For animation
-                            currentHigh: high,
-                            currentLow: low,
-                            currentClose: close,
-                            animating: false
-                        });
-                        price = close;
-                    }
-                    currentPrice = priceData[priceData.length - 1].close;
-                }
-                generateInitialData();
-
-                // Find min and max price for scaling
-                function getPriceRange() {
-                    let min = Infinity;
-                    let max = -Infinity;
-                    priceData.forEach(candle => {
-                        min = Math.min(min, candle.low);
-                        max = Math.max(max, candle.high);
-                    });
-                    const padding = (max - min) * 0.1;
-                    return {
-                        min: min - padding,
-                        max: max + padding
-                    };
-                }
-
-                // Draw grid
-                function drawGrid(priceRange) {
-                    const {
-                        min,
-                        max
-                    } = priceRange;
-                    const chartHeight = config.height - config.padding.top - config.padding.bottom;
-                    const chartWidth = config.width - config.padding.left - config.padding.right;
-
-                    ctx.strokeStyle = '#334155';
-                    ctx.lineWidth = 0.5;
-                    ctx.setLineDash([4, 4]);
-
-                    // Horizontal grid lines (5 lines)
-                    for (let i = 0; i < 5; i++) {
-                        const y = config.padding.top + (i / 4) * chartHeight;
-                        ctx.beginPath();
-                        ctx.moveTo(config.padding.left, y);
-                        ctx.lineTo(config.width - config.padding.right, y);
-                        ctx.stroke();
-
-                        // Price labels
-                        const price = max - (i / 4) * (max - min);
-                        ctx.fillStyle = '#475569';
-                        ctx.font = '10px monospace';
-                        ctx.textAlign = 'right';
-                        ctx.fillText(price.toFixed(2), config.padding.left - 5, y + 3);
-                    }
-
-                    ctx.setLineDash([]);
-                }
-
-                // Draw candlesticks with animation support
-                function drawCandles(priceRange) {
-                    const {
-                        min,
-                        max
-                    } = priceRange;
-                    const chartHeight = config.height - config.padding.top - config.padding.bottom;
-                    const chartWidth = config.width - config.padding.left - config.padding.right;
-
-                    const candleCount = priceData.length;
-                    const totalGap = (candleCount - 1) * config.gap;
-                    config.candleWidth = (chartWidth - totalGap) / candleCount;
-
-                    if (config.candleWidth < 2) config.candleWidth = 2;
-
-                    // Draw MA lines first
-                    drawMovingAverages(priceRange);
-
-                    // Draw candles
-                    priceData.forEach((candle, index) => {
-                        const x = config.padding.left + index * (config.candleWidth + config.gap);
-                        const xCenter = x + config.candleWidth / 2;
-
-                        // Scale price to y coordinate
-                        const scaleY = (price) => {
-                            return config.padding.top + chartHeight - ((price - min) / (max - min)) *
-                                chartHeight;
-                        };
-
-                        // Use animated values if animating
-                        const open = candle.open;
-                        const close = candle.animating ? candle.currentClose : candle.close;
-                        const high = candle.animating ? candle.currentHigh : candle.high;
-                        const low = candle.animating ? candle.currentLow : candle.low;
-
-                        const yOpen = scaleY(open);
-                        const yClose = scaleY(close);
-                        const yHigh = scaleY(high);
-                        const yLow = scaleY(low);
-
-                        const isBullish = close >= open;
-                        const color = isBullish ? '#22c55e' : '#ef4444';
-
-                        // Draw wick (high-low line)
-                        ctx.strokeStyle = color;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(xCenter, yHigh);
-                        ctx.lineTo(xCenter, yLow);
-                        ctx.stroke();
-
-                        // Draw candle body
-                        const bodyTop = Math.min(yOpen, yClose);
-                        const bodyBottom = Math.max(yOpen, yClose);
-                        const bodyHeight = Math.max(bodyBottom - bodyTop, 1);
-
-                        ctx.fillStyle = color;
-                        ctx.fillRect(x, bodyTop, config.candleWidth, bodyHeight);
-
-                        // Border for better visibility
-                        ctx.strokeStyle = isBullish ? '#16a34a' : '#dc2626';
-                        ctx.lineWidth = 0.5;
-                        ctx.strokeRect(x, bodyTop, config.candleWidth, bodyHeight);
-                    });
-                }
-
-                // Draw moving averages
-                function drawMovingAverages(priceRange) {
-                    const {
-                        min,
-                        max
-                    } = priceRange;
-                    const chartHeight = config.height - config.padding.top - config.padding.bottom;
-
-                    // SMA 10
-                    const sma10 = [];
-                    for (let i = 0; i < priceData.length; i++) {
-                        if (i < 9) {
-                            sma10.push(null);
-                            continue;
-                        }
-                        let sum = 0;
-                        for (let j = i - 9; j <= i; j++) {
-                            sum += priceData[j].close;
-                        }
-                        sma10.push(sum / 10);
-                    }
-
-                    // SMA 20
-                    const sma20 = [];
-                    for (let i = 0; i < priceData.length; i++) {
-                        if (i < 19) {
-                            sma20.push(null);
-                            continue;
-                        }
-                        let sum = 0;
-                        for (let j = i - 19; j <= i; j++) {
-                            sum += priceData[j].close;
-                        }
-                        sma20.push(sum / 20);
-                    }
-
-                    const scaleY = (price) => {
-                        return config.padding.top + chartHeight - ((price - min) / (max - min)) * chartHeight;
-                    };
-
-                    // Draw SMA 10 (blue)
-                    ctx.strokeStyle = '#3b82f6';
-                    ctx.lineWidth = 2;
-                    ctx.globalAlpha = 0.7;
-                    ctx.beginPath();
-                    let started = false;
-                    sma10.forEach((value, index) => {
-                        if (value === null) return;
-                        const x = config.padding.left + index * (config.candleWidth + config.gap) + config
-                            .candleWidth / 2;
-                        const y = scaleY(value);
-                        if (!started) {
-                            ctx.moveTo(x, y);
-                            started = true;
-                        } else {
-                            ctx.lineTo(x, y);
-                        }
-                    });
-                    ctx.stroke();
-                    ctx.globalAlpha = 1;
-
-                    // Draw SMA 20 (purple)
-                    ctx.strokeStyle = '#8b5cf6';
-                    ctx.lineWidth = 2;
-                    ctx.globalAlpha = 0.7;
-                    ctx.beginPath();
-                    started = false;
-                    sma20.forEach((value, index) => {
-                        if (value === null) return;
-                        const x = config.padding.left + index * (config.candleWidth + config.gap) + config
-                            .candleWidth / 2;
-                        const y = scaleY(value);
-                        if (!started) {
-                            ctx.moveTo(x, y);
-                            started = true;
-                        } else {
-                            ctx.lineTo(x, y);
-                        }
-                    });
-                    ctx.stroke();
-                    ctx.globalAlpha = 1;
-
-                    // Legend
-                    ctx.font = '10px monospace';
-                    ctx.fillStyle = '#3b82f6';
-                    ctx.textAlign = 'left';
-                    ctx.fillText('MA 10', config.width - config.padding.right - 100, config.padding.top + 15);
-                    ctx.fillStyle = '#8b5cf6';
-                    ctx.fillText('MA 20', config.width - config.padding.right - 50, config.padding.top + 15);
-                }
-
-                // Update price and change display
-                function updatePriceDisplay() {
-                    const lastCandle = priceData[priceData.length - 1];
-                    const firstCandle = priceData[0];
-                    const change = ((lastCandle.close - firstCandle.open) / firstCandle.open) * 100;
-                    const isPositive = change >= 0;
-
-                    const priceElement = document.getElementById('pairPrice');
-                    const changeElement = document.getElementById('pairChange');
-
-                    if (priceElement) {
-                        priceElement.textContent = 'XAUUSD ' + lastCandle.close.toFixed(2);
-                    }
-                    if (changeElement) {
-                        changeElement.textContent = (isPositive ? '+' : '') + change.toFixed(2) + '%';
-                        changeElement.className = 'text-white/60 text-xs ml-2 ' + (isPositive ? 'text-green-400' :
-                            'text-red-400');
-                    }
-                }
-
-                // Animate a new candle (like TradingView)
-                function animateNewCandle() {
-                    const lastCandle = priceData[priceData.length - 1];
-
-                    // Generate the final values for the new candle
-                    const change = (Math.random() - 0.45) * 4;
-                    const finalOpen = lastCandle.close;
-                    const finalClose = finalOpen + change;
-                    const finalHigh = Math.max(finalOpen, finalClose) + Math.random() * 2;
-                    const finalLow = Math.min(finalOpen, finalClose) - Math.random() * 2;
-
-                    // Create the new candle with animation data
-                    const newCandle = {
-                        open: finalOpen,
-                        high: finalHigh,
-                        low: finalLow,
-                        close: finalClose,
-                        // Animation state
-                        currentHigh: finalOpen,
-                        currentLow: finalOpen,
-                        currentClose: finalOpen,
-                        animating: true,
-                        // Animation progress
-                        progress: 0,
-                        // Store final values
-                        targetHigh: finalHigh,
-                        targetLow: finalLow,
-                        targetClose: finalClose,
-                    };
-
-                    // Add to price data
-                    priceData.push(newCandle);
-
-                    // Remove oldest if exceeds limit
-                    if (priceData.length > config.candles) {
-                        priceData.shift();
-                    }
-
-                    // Animate the candle
-                    const duration = 60; // frames (about 2 seconds at 30fps)
-                    let frame = 0;
-
-                    function animateFrame() {
-                        frame++;
-                        const progress = Math.min(frame / duration, 1);
-
-                        // Ease in-out function for smooth animation
-                        const ease = progress < 0.5 ?
-                            2 * progress * progress :
-                            1 - Math.pow(-2 * progress + 2, 2) / 2;
-
-                        // Update the candle values
-                        newCandle.currentClose = finalOpen + (finalClose - finalOpen) * ease;
-                        newCandle.currentHigh = finalOpen + (finalHigh - finalOpen) * ease;
-                        newCandle.currentLow = finalOpen + (finalLow - finalOpen) * ease;
-
-                        // Add some wick animation (high moves up, low moves down)
-                        if (progress > 0.3) {
-                            const wickProgress = (progress - 0.3) / 0.7;
-                            newCandle.currentHigh = finalOpen + (finalHigh - finalOpen) * Math.min(wickProgress * 1.5, 1);
-                            newCandle.currentLow = finalOpen + (finalLow - finalOpen) * Math.min(wickProgress * 1.5, 1);
-                        }
-
-                        // Render the chart
-                        render();
-
-                        if (progress < 1) {
-                            requestAnimationFrame(animateFrame);
-                        } else {
-                            // Finalize the candle
-                            newCandle.currentHigh = finalHigh;
-                            newCandle.currentLow = finalLow;
-                            newCandle.currentClose = finalClose;
-                            newCandle.animating = false;
-
-                            // Update price display
-                            updatePriceDisplay();
-                            updatePairTickers();
-
-                            // Render final frame
-                            render();
-
-                            // Check if there are more animations in queue
-                            if (animationQueue.length > 0) {
-                                const nextCandle = animationQueue.shift();
-                                addNewCandle(nextCandle);
-                            } else {
-                                isAnimating = false;
-                            }
-                        }
-                    }
-
-                    // Start animation
-                    isAnimating = true;
-                    animateFrame();
-                }
-
-                // Add new candle to queue
-                function addNewCandle(candleData = null) {
-                    if (isAnimating) {
-                        // Queue the candle for later
-                        if (candleData) {
-                            animationQueue.push(candleData);
-                        } else {
-                            animationQueue.push(null);
-                        }
-                        return;
-                    }
-
-                    // If there's a queue, process it
-                    if (animationQueue.length > 0) {
-                        const nextCandle = animationQueue.shift();
-                        // Process the queued candle
-                        setTimeout(() => {
-                            animateNewCandle();
-                        }, 100);
-                        return;
-                    }
-
-                    animateNewCandle();
-                }
-
-                // Update pair tickers with random changes
-                function updatePairTickers() {
-                    const pairs = [{
-                            id: 'gbpusd',
-                            base: 1.2645,
-                            volatility: 0.005
-                        },
-                        {
-                            id: 'xauusd',
-                            base: 4035.80,
-                            volatility: 5
-                        },
-                        {
-                            id: 'eurusd',
-                            base: 1.0852,
-                            volatility: 0.004
-                        },
-                        {
-                            id: 'btcusd',
-                            base: 62245,
-                            volatility: 200
-                        }
-                    ];
-
-                    pairs.forEach(pair => {
-                        const change = (Math.random() - 0.45) * 0.5;
-                        const newPrice = pair.base * (1 + change / 100);
-                        const isPositive = change >= 0;
-
-                        const priceEl = document.getElementById('price-' + pair.id);
-                        const changeEl = document.getElementById('change-' + pair.id);
-                        const arrowEl = document.getElementById('arrow-' + pair.id);
-
-                        if (priceEl) {
-                            priceEl.textContent = pair.id === 'btcusd' ?
-                                Math.round(newPrice).toLocaleString() :
-                                newPrice.toFixed(4);
-                        }
-                        if (changeEl) {
-                            changeEl.textContent = (isPositive ? '+' : '') + change.toFixed(2) + '%';
-                            changeEl.className = 'text-white/40 text-[10px] ' + (isPositive ? 'text-green-400' :
-                                'text-red-400');
-                        }
-                        if (arrowEl) {
-                            arrowEl.textContent = isPositive ? '▲' : '▼';
-                            arrowEl.className = 'text-[10px] ' + (isPositive ? 'text-green-400' : 'text-red-400');
-                        }
-                    });
-                }
-
-                // Main render function
-                function render() {
-                    const priceRange = getPriceRange();
-                    ctx.clearRect(0, 0, config.width, config.height);
-
-                    // Background
-                    ctx.fillStyle = 'transparent';
-                    ctx.fillRect(0, 0, config.width, config.height);
-
-                    drawGrid(priceRange);
-                    drawCandles(priceRange);
-                }
-
-                // Initial render
-                render();
-
-                // Auto-update time
-                function updateTime() {
-                    const now = new Date();
-                    const timeStr = now.toTimeString().split(' ')[0];
-                    const timeElement = document.getElementById('lastUpdate');
-                    if (timeElement) {
-                        timeElement.textContent = 'Last update: ' + timeStr;
-                    }
-                }
-                setInterval(updateTime, 1000);
-
-                // Update trade stats randomly
-                setInterval(() => {
-                    const countEl = document.getElementById('tradeCount');
-                    const volumeEl = document.getElementById('tradeVolume');
-                    if (countEl) {
-                        const count = Math.floor(Math.random() * 400) + 100;
-                        countEl.textContent = '● ' + count.toLocaleString();
-                    }
-                    if (volumeEl) {
-                        const volume = Math.floor(Math.random() * 9000) + 1000;
-                        volumeEl.textContent = 'Volume: ' + volume.toLocaleString();
-                    }
-                }, 5000);
-
-                // Handle resize
-                function handleResize() {
-                    resizeCanvas();
-                    config.width = canvas.parentElement.clientWidth || 600;
-                    config.height = canvas.parentElement.clientHeight || 256;
-                    render();
-                }
-
-                window.addEventListener('resize', handleResize);
-
-                // Generate first candle after initial load
-                setTimeout(() => {
-                    addNewCandle();
-                }, 1000);
-
-                // Then add new candles every 3-5 seconds
-                setInterval(() => {
-                    addNewCandle();
-                }, 2000 + Math.random() * 2000);
-
-            })();
         </script>
     @endpush
 @endsection

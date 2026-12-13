@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -28,236 +28,99 @@
                         dark: {
                             800: '#1e293b',
                             900: '#0f172a',
+                            950: '#020617', // Warna dasar baru yang lebih gelap
+                        },
+                        accent: {
+                            gold: '#fbbf24', // Aksen emas dari gambar
+                            blue: '#38bdf8', // Aksen biru neon
                         }
                     },
                     fontFamily: {
                         'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
                     }
                 }
             }
         }
     </script>
     <style>
-        .risk-level-card {
-            cursor: pointer;
+        /* Gaya dasar body dengan latar belakang luar angkasa */
+        body {
+            background-color: #020617;
+            /* dark-950 */
+            background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #020617 70%);
+            background-attachment: fixed;
+            color: #e2e8f0;
         }
 
-        .risk-level-card:hover .risk-level-content {
-            transform: translateY(-2px);
-            border-color: currentColor;
+        /* Efek kaca untuk kartu */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s ease;
         }
 
-        .risk-level-content {
-            border-radius: 12px;
-            padding: 12px 8px;
-            text-align: center;
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            /* accent-blue */
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
         }
 
-        .risk-percent-radio:checked+.risk-level-content {
-            border-width: 3px;
-            border-color: currentColor;
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
-            transform: scale(1.05);
+        /* Scrollbar kustom */
+        .overflow-x-auto::-webkit-scrollbar,
+        .overflow-y-auto::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+
+        .overflow-x-auto::-webkit-scrollbar-track,
+        .overflow-y-auto::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .overflow-x-auto::-webkit-scrollbar-thumb,
+        .overflow-y-auto::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+
+        .overflow-x-auto::-webkit-scrollbar-thumb:hover,
+        .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
         }
 
         /* Animasi untuk card metrics */
         .group:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        @keyframes scrollText {
-            0% {
-                transform: translateX(0);
-            }
-
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-    </style>
-
-    <style>
-        /* Simple scrollbar */
-        .overflow-x-auto::-webkit-scrollbar {
-            height: 4px;
-        }
-
-        .overflow-x-auto::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .overflow-x-auto::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 2px;
-        }
-
-        .dark .overflow-x-auto::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        .dark .overflow-x-auto::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .overflow-y-auto::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .overflow-y-auto::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .overflow-y-auto::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 2px;
-        }
-
-        .dark .overflow-y-auto::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        .dark .overflow-y-auto::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        /* Hover effects for tables */
-        tr:hover {
-            background-color: rgba(55, 65, 81, 0.3);
-        }
-
-        .dark tr:hover {
-            background-color: rgba(200, 200, 200, 0.3);
         }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Inline script to prevent theme flash -->
-    <script>
-        (function() {
-            const theme = localStorage.getItem('theme') || 'dark';
-            if (theme === 'dark') {
-                document.documentElement.classList.add('dark');
-            }
-        })();
-    </script>
 </head>
 
-<body
-    class="bg-gradient-to-br from-pink-100 via-purple-100 to-blue-200 text-gray-900 dark:from-dark-900 dark:to-primary-900 dark:text-gray-200 font-sans min-h-screen">
-    <!-- running text -->
-    @include('components.running-text')
-
+<body class="font-sans min-h-screen antialiased">
     <!-- Content placeholder -->
-    <div class="container mx-auto py-1">
+    <div class="container mx-auto py-4 px-1">
         @yield('content')
-
-        @include('components.floating-note-form')
-        @include('components.language-switcher')
     </div>
 
-    <!-- Theme Switch Script -->
-    <script>
-        // Theme Switch Functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const themeSwitch = document.getElementById('themeSwitch');
-            const themeIcon = document.getElementById('themeIcon');
-            const html = document.documentElement;
-
-            // Set initial icon based on current theme
-            const currentTheme = localStorage.getItem('theme') || 'dark';
-            themeIcon.className = currentTheme === 'dark' ? 'fas fa-moon text-lg' : 'fas fa-sun text-lg';
-
-            // Toggle theme on button click
-            themeSwitch.addEventListener('click', function() {
-                if (html.classList.contains('dark')) {
-                    // Currently dark, switch to light
-                    html.classList.remove('dark');
-                    themeIcon.className = 'fas fa-sun text-lg';
-                    localStorage.setItem('theme', 'light');
-                } else {
-                    // Currently light, switch to dark
-                    html.classList.add('dark');
-                    themeIcon.className = 'fas fa-moon text-lg';
-                    localStorage.setItem('theme', 'dark');
-                }
-            });
-        });
-    </script>
-
-    <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <script>
-        // Untuk menampilkan success/error message dari session
-        @if (session('success'))
-            Swal.fire({
-                icon: '{{ session('icon') ?? 'success' }}',
-                title: '{{ session('success') }}',
-                showConfirmButton: false,
-                timer: 3000,
-                timerProgressBar: true,
-                position: 'top-end',
-                toast: true
-            });
-        @endif
-
-        @if (session('error'))
-            Swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: '{{ session('error') }}',
-                confirmButtonColor: '#d33'
-            });
-        @endif
-    </script>
-
-    <script>
-        // Script ini berjalan sebelum halaman berpindah
-        (function() {
-            // Simpan state nav ke sessionStorage saat link diklik
-            document.addEventListener('DOMContentLoaded', function() {
-                const links = document.querySelectorAll('a[href]');
-
-                links.forEach(link => {
-                    link.addEventListener('click', function(e) {
-                        // Hanya untuk link internal (tidak eksternal atau anchor)
-                        if (this.href && !this.target && this.href.startsWith(window.location
-                                .origin)) {
-                            const navState = localStorage.getItem('navVisible');
-                            sessionStorage.setItem('navVisibleTemp', navState);
-                        }
-                    });
-                });
-            });
-
-            // Restore state dari sessionStorage saat halaman dimuat
-            window.addEventListener('load', function() {
-                const tempState = sessionStorage.getItem('navVisibleTemp');
-
-                if (tempState !== null) {
-                    localStorage.setItem('navVisible', tempState);
-                    // Hapus temp storage
-                    sessionStorage.removeItem('navVisibleTemp');
-                }
-            });
-        })();
-    </script>
-
-    <!-- Floating Trading Clock -->
+    @include('components.language-switcher')
     @php
         $sessions = App\Models\Session::orderBy('start_hour')->get();
     @endphp
     @include('components.floating-trading-clock', ['sessions' => $sessions])
-
     @include('components.login-role')
 
-    <!-- Theme Switch Button -->
-    <button id="themeSwitch"
-        class="fixed bottom-[1.7rem] right-6 z-50 bg-gray-800 dark:bg-gray-200 text-white dark:text-gray-800 w-10 h-10 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110">
-        <i id="themeIcon" class="fas fa-moon text-lg"></i>
-    </button>
-
+    <!-- Scripts -->
+    @stack('scripts')
+    @yield('scripts')
 
     <script>
         document.getElementById('logoutBtn').addEventListener('click', function(e) {
@@ -330,12 +193,63 @@
             });
         });
     </script>
+    <script>
+        // Script ini berjalan sebelum halaman berpindah
+        (function() {
+            // Simpan state nav ke sessionStorage saat link diklik
+            document.addEventListener('DOMContentLoaded', function() {
+                const links = document.querySelectorAll('a[href]');
 
-    <!-- Page Specific Scripts -->
-    @stack('scripts')
+                links.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        // Hanya untuk link internal (tidak eksternal atau anchor)
+                        if (this.href && !this.target && this.href.startsWith(window.location
+                                .origin)) {
+                            const navState = localStorage.getItem('navVisible');
+                            sessionStorage.setItem('navVisibleTemp', navState);
+                        }
+                    });
+                });
+            });
 
-    <!-- Include Analysis Scripts -->
-    @yield('scripts')
+            // Restore state dari sessionStorage saat halaman dimuat
+            window.addEventListener('load', function() {
+                const tempState = sessionStorage.getItem('navVisibleTemp');
+
+                if (tempState !== null) {
+                    localStorage.setItem('navVisible', tempState);
+                    // Hapus temp storage
+                    sessionStorage.removeItem('navVisibleTemp');
+                }
+            });
+        })();
+    </script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Untuk menampilkan success/error message dari session
+        @if (session('success'))
+            Swal.fire({
+                icon: '{{ session('icon') ?? 'success' }}',
+                title: '{{ session('success') }}',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                position: 'top-end',
+                toast: true
+            });
+        @endif
+
+        @if (session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: '{{ session('error') }}',
+                confirmButtonColor: '#d33'
+            });
+        @endif
+    </script>
 </body>
 
 </html>
